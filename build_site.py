@@ -29,7 +29,7 @@ WA_WEERGAVE = "+34 657 390 564"
 IG_HANDLE = "surronadventures"
 IG_URL = f"https://www.instagram.com/{IG_HANDLE}/"
 BASIS = "https://surrontours.com"
-CSS = "/style.css?v=20"
+CSS = "/style.css?v=21"
 PIXEL = "/pixel.js?v=5"
 VID = "?v=2"             # ophogen bij een nieuwe film, anders blijft de oude 30 dagen in de cache
 
@@ -196,6 +196,28 @@ T["en"] = dict(
                  "arrange a pickup — it costs extra on top of the ride, and we'll tell you "
                  "what it would be before you commit to anything.",
     afstand_talen="Your guide speaks English, Español, Català and Nederlands.",
+
+    pack_label="FOR BIRTHDAYS AND GROUPS",
+    pack_h="The whole day, the whole estate.",
+    pack_intro="For when you don't want a tour, you want an afternoon. Four hours reserved "
+               "for your group alone \u2014 nobody else comes onto the 200 hectares.",
+    pack_tag="Pack Completo",
+    pack_per="up to 3 people \u00b7 4 hours",
+    pack_sub="\u20ac275 per person \u00b7 a bike each",
+    pack_cta="Ask about the Pack Completo",
+    pack_foot="We'll tell you which days are free. No obligation.",
+    pack_wa="Hi! \U0001f3cd\ufe0f I'd like info about the 4-hour Pack Completo.",
+    pack_incl_h="What's included",
+    pack_incl=[
+      ("3 hours of riding", "everything the battery holds, and a bike each."),
+      ("The estate closed to everyone else", "200 hectares of vineyard, pine and rock. Nobody else on it."),
+      ("A guide the whole way", "with four levels of trail, picked to match what you can ride."),
+      ("Tapas out in the field", "a table laid between the vines when you come off the bikes."),
+      ("Wine and olive oil from the estate", "off the same ground you've just ridden."),
+      ("All the gear", "helmet, body armour, knee and elbow pads, gloves."),
+    ],
+    pack_note="No licence, no experience. Ages 12 and up; under-15s ride with an adult "
+              "present. \u20ac50 to book, the rest on the day.",
 
     niveau_h="And if you can already ride?",
     niveau="We pick the route to match the group, so the trails get harder if you want "
@@ -368,6 +390,28 @@ T["es"] = dict(
       "No es lo mismo pero más caro. Es otra cosa.",
     ],
 
+    pack_label="PARA CUMPLEA\u00d1OS Y GRUPOS",
+    pack_h="El d\u00eda entero, la finca entera.",
+    pack_intro="Cuando no quieres una ruta sino una tarde. Cuatro horas reservadas solo "
+               "para vosotros \u2014 nadie m\u00e1s entra en las 200 hect\u00e1reas.",
+    pack_tag="Pack Completo",
+    pack_per="hasta 3 personas \u00b7 4 horas",
+    pack_sub="275 \u20ac por persona \u00b7 una moto para cada uno",
+    pack_cta="Pregunta por el Pack Completo",
+    pack_foot="Te decimos qu\u00e9 d\u00edas quedan libres. Sin compromiso.",
+    pack_wa="\u00a1Hola! \U0001f3cd\ufe0f Quiero info sobre el Pack Completo de 4 horas.",
+    pack_incl_h="Qu\u00e9 incluye",
+    pack_incl=[
+      ("3 horas conduciendo", "todo lo que aguanta la bater\u00eda, y una moto para cada uno."),
+      ("La finca cerrada para vosotros", "200 hect\u00e1reas de vi\u00f1a, pinar y piedra. Nadie m\u00e1s en todo el terreno."),
+      ("Gu\u00eda durante toda la ruta", "con cuatro niveles de circuito seg\u00fan lo que sep\u00e1is llevar."),
+      ("Tapas en el campo", "mesa puesta entre las vi\u00f1as cuando baj\u00e1is de la moto."),
+      ("El vino y el aceite de la propia finca", "del mismo suelo por el que acab\u00e1is de rodar."),
+      ("Todo el equipo", "casco, peto, rodilleras, coderas y guantes."),
+    ],
+    pack_note="Sin carnet y sin experiencia. Desde los 12 a\u00f1os; los menores de 15 van con "
+              "un adulto presente. 50 \u20ac para reservar, el resto el mismo d\u00eda.",
+
     niveau_h="¿Y si ya sabes conducir?",
     niveau="La ruta la elegimos según el grupo, así que el terreno se pone tan difícil como "
            "quieras. Pistas anchas entre viñas para el primer día; piedra, subidas fuertes y "
@@ -529,6 +573,28 @@ T["ca"] = dict(
                  "organitzem — té un cost a part de la ruta i t'expliquem quant seria abans "
                  "que et comprometis a res.",
     afstand_talen="El teu guia parla Català, Español, English i Nederlands.",
+
+    pack_label="PER ANIVERSARIS I GRUPS",
+    pack_h="El dia sencer, la finca sencera.",
+    pack_intro="Quan no vols una ruta sin\u00f3 una tarda. Quatre hores reservades nom\u00e9s "
+               "per a vosaltres \u2014 ning\u00fa m\u00e9s entra a les 200 hect\u00e0rees.",
+    pack_tag="Pack Complet",
+    pack_per="fins a 3 persones \u00b7 4 hores",
+    pack_sub="275 \u20ac per persona \u00b7 una moto per a cadasc\u00fa",
+    pack_cta="Pregunta pel Pack Complet",
+    pack_foot="Et diem quins dies queden lliures. Sense comprom\u00eds.",
+    pack_wa="Hola! \U0001f3cd\ufe0f Vull informaci\u00f3 sobre el Pack Complet de 4 hores.",
+    pack_incl_h="Qu\u00e8 inclou",
+    pack_incl=[
+      ("3 hores conduint", "tot el que aguanta la bateria, i una moto per a cadasc\u00fa."),
+      ("La finca tancada per a vosaltres", "200 hect\u00e0rees de vinya, pinar i pedra. Ning\u00fa m\u00e9s."),
+      ("Guia durant tota la ruta", "amb quatre nivells de circuit segons el que sapigueu portar."),
+      ("Tapes al camp", "taula parada entre les vinyes quan baixeu de la moto."),
+      ("El vi i l'oli de la mateixa finca", "del mateix s\u00f2l pel qual acabeu de rodar."),
+      ("Tot l'equip", "casc, pitrera, genolleres, colzeres i guants."),
+    ],
+    pack_note="Sense carnet i sense experi\u00e8ncia. A partir dels 12 anys; els menors de 15 "
+              "van amb un adult present. 50 \u20ac per reservar, la resta el mateix dia.",
 
     niveau_h="I si ja saps conduir?",
     niveau="La ruta la triem segons el grup, així que el terreny es posa tan difícil com "
@@ -885,6 +951,33 @@ def bouw_landing(taal):
 </section>
 ''')
 
+    pack = ("" if "pack_h" not in c else f'''
+<section class="pack" id="pack">
+  <div class="container">
+    <div class="section-label">{c["pack_label"]}</div>
+    <h2 class="section-title">{c["pack_h"]}</h2>
+    <p class="section-intro">{c["pack_intro"]}</p>
+    <div class="price-wrap">
+      <div class="price-card alt">
+        <span class="price-tag">{c["pack_tag"]}</span>
+        <div class="price-amount">825 &euro;</div>
+        <div class="price-per">{c["pack_per"]}</div>
+        <div class="price-sub">{c["pack_sub"]}</div>
+        <a class="btn btn-wa" href="{wa_url(c["pack_wa"])}" target="_blank" rel="noopener">{c["pack_cta"]}</a>
+        <p class="price-foot">{c["pack_foot"]}</p>
+      </div>
+      <div>
+        <h3 class="incl-title">{c["pack_incl_h"]}</h3>
+        <ul class="incl">
+{chr(10).join(f"          <li><b>{a}</b> &mdash; {b}</li>" for a, b in c["pack_incl"])}
+        </ul>
+        <p class="incl-note">{c["pack_note"]}</p>
+      </div>
+    </div>
+  </div>
+</section>
+''')
+
     fotostrip = "\n".join(
         f'''        <figure class="foto" data-slide>
           <img src="/img/{bestand}" alt="{alt}" loading="lazy">
@@ -1012,6 +1105,7 @@ def bouw_landing(taal):
   </div>
 </section>
 
+{pack}
 {kart}
 <section class="niveau">
   <div class="container">
