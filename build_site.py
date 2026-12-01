@@ -18,6 +18,7 @@ Draaien:  python3 build_site.py
 import io
 import json
 import os
+from datetime import date
 from urllib.parse import quote
 
 from content_info import INFO
@@ -147,10 +148,10 @@ T = {}
 
 T["en"] = dict(
     code="en", pad="/", map="", info="/info/", locale="en_GB",
-    titel="Surron Tours Tarragona | Ride an Electric Dirt Bike on 200 Private Hectares",
-    meta="One hour on an electric dirt bike across 200 private hectares near Tarragona. "
-         "No licence, no experience, all gear included. From €100. Message us and we'll tell "
-         "you which dates are free.",
+    titel="Electric Dirt Bike Tours near Barcelona & Tarragona | No Licence",
+    meta="Ride an electric dirt bike across 200 private hectares near Tarragona, one "
+         "hour from Barcelona. No licence, no experience, all gear included. From €100. "
+         "A different day out for couples, friends, birthdays and groups.",
     og_titel="The Best Hour of Your Holiday | Surron Tours Tarragona",
     og_meta="Ride an electric dirt bike across 200 private hectares near Tarragona. "
             "No licence needed. All gear included. From €100.",
@@ -189,7 +190,7 @@ T["en"] = dict(
        "The valley below"),
     ],
 
-    afstand_h="Getting here.",
+    afstand_h="Getting here from Barcelona or Tarragona.",
     afstand=[("Barcelona", "1 hour"), ("Tarragona", "30 min"),
              ("Reus", "40 min"), ("Salou", "40 min")],
     afstand_noot="Free parking on site. No car? Tell us where you are staying and we'll "
@@ -328,11 +329,13 @@ T["en"] = dict(
                     "Tarragona, Spain. Ride a Surron Light Bee through vineyards, forest and "
                     "off-road terrain. No driving licence required. All safety gear included.",
     ld_aanbod="Guided 1-hour ride on a Surron Light Bee",
+    ld_aanbod2="Guided 2-hour ride on a Surron Light Bee",
+    ld_pack="Pack Completo — 4 hours with the private estate for up to 3 riders",
 )
 
 T["es"] = dict(
     code="es", pad="/es/", map="es", info="/es/info/", locale="es_ES",
-    titel="Surron Tours Tarragona | Moto eléctrica por 200 hectáreas privadas",
+    titel="Rutas en moto eléctrica por Tarragona | Sin carnet · Surron Tours",
     meta="Una hora en moto eléctrica por 200 hectáreas privadas cerca de Tarragona. Sin "
          "carnet, sin experiencia, equipo incluido. Desde 100 €. Escríbenos y te decimos qué "
          "días quedan libres.",
@@ -374,7 +377,7 @@ T["es"] = dict(
        "El valle"),
     ],
 
-    afstand_h="Cómo llegar.",
+    afstand_h="Cómo llegar desde Barcelona o Tarragona.",
     afstand=[("Barcelona", "1 hora"), ("Tarragona", "30 min"),
              ("Reus", "40 min"), ("Salou", "40 min")],
     afstand_noot="Aparcamiento gratis en la finca. ¿Sin coche? Dinos dónde estás y lo "
@@ -521,11 +524,13 @@ T["es"] = dict(
                     "en Tarragona. Conduce una Surron Light Bee entre viñedos, bosque y "
                     "terreno off-road. Sin carnet de conducir. Equipo de protección incluido.",
     ld_aanbod="Ruta guiada de 1 hora en Surron Light Bee",
+    ld_aanbod2="Ruta guiada de 2 horas en Surron Light Bee",
+    ld_pack="Pack Completo — 4 horas con la finca privada para hasta 3 personas",
 )
 
 T["ca"] = dict(
     code="ca", pad="/ca/", map="ca", info="/ca/info/", locale="ca_ES",
-    titel="Surron Tours Tarragona | Moto elèctrica per 200 hectàrees privades",
+    titel="Rutes en moto elèctrica per Tarragona | Sense carnet · Surron Tours",
     meta="Una hora en moto elèctrica per 200 hectàrees privades al camp de Tarragona. "
          "Sense carnet, sense experiència, equip inclòs. 100 €. Escriu-nos i et diem "
          "quins dies queden lliures.",
@@ -566,7 +571,7 @@ T["ca"] = dict(
        "La vall"),
     ],
 
-    afstand_h="Com arribar-hi.",
+    afstand_h="Com arribar-hi des de Barcelona o Tarragona.",
     afstand=[("Barcelona", "1 hora"), ("Tarragona", "30 min"),
              ("Reus", "40 min"), ("Salou", "40 min")],
     afstand_noot="Aparcament gratuït a la finca. Sense cotxe? Digues-nos on ets i ho "
@@ -712,6 +717,8 @@ T["ca"] = dict(
                     "al camp de Tarragona. Condueix una Surron Light Bee entre vinyes, bosc "
                     "i terreny off-road. Sense carnet de conduir. Equip de protecció inclòs.",
     ld_aanbod="Ruta guiada d'1 hora en Surron Light Bee",
+    ld_aanbod2="Ruta guiada de 2 hores en Surron Light Bee",
+    ld_pack="Pack Complet — 4 hores amb la finca privada per a fins a 3 persones",
 )
 
 IG_SVG = ('<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" '
@@ -992,17 +999,37 @@ def bouw_landing(taal):
         <span>{x}</span>
       </div>''' for t, x in c["prakt"])
 
+    # Alle reviews zijn echt en staan zichtbaar op de pagina; allemaal vijf
+    # sterren. Nooit een cijfer opvoeren dat niet op de site te zien is.
     ld = json.dumps({
-        "@context": "https://schema.org", "@type": "TouristAttraction",
+        "@context": "https://schema.org",
+        "@type": ["TouristAttraction", "LocalBusiness"],
         "name": "Surron Tours Tarragona", "description": c["ld_beschrijving"],
         "url": url, "image": BASIS + "/img/couple-vineyard.jpg",
+        "telephone": "+" + WA_NUMMER,
+        "priceRange": "€100–€825",
         "address": {"@type": "PostalAddress", "addressRegion": "Tarragona",
                     "addressCountry": "ES"},
+        "areaServed": [{"@type": "AdministrativeArea", "name": n}
+                       for n in ("Tarragona", "Barcelona", "Catalunya")],
         "isAccessibleForFree": False,
         "availableLanguage": ["Spanish", "Catalan", "English", "Dutch"],
-        "makesOffer": {"@type": "Offer", "name": c["ld_aanbod"], "price": "100",
-                       "priceCurrency": "EUR",
-                       "availability": "https://schema.org/InStock"},
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5",
+                            "bestRating": "5", "reviewCount": str(len(REVIEWS))},
+        "review": [{"@type": "Review",
+                    "author": {"@type": "Person", "name": r["naam"]},
+                    "reviewRating": {"@type": "Rating", "ratingValue": "5",
+                                     "bestRating": "5"},
+                    "reviewBody": r.get(taal) or r[r["origineel"]]}
+                   for r in REVIEWS],
+        "makesOffer": [
+            {"@type": "Offer", "name": c["ld_aanbod"], "price": "100",
+             "priceCurrency": "EUR", "availability": "https://schema.org/InStock"},
+            {"@type": "Offer", "name": c["ld_aanbod2"], "price": "175",
+             "priceCurrency": "EUR", "availability": "https://schema.org/InStock"},
+            {"@type": "Offer", "name": c["ld_pack"], "price": "825",
+             "priceCurrency": "EUR", "availability": "https://schema.org/InStock"},
+        ],
     }, ensure_ascii=False, indent=2)
 
     return kop(c, c["titel"], c["meta"], url, alt) + f'''
@@ -1297,6 +1324,34 @@ def bouw_info(taal):
 ''' + voettekst(c, op_info=True) + SCRIPTS.format(redirect="", event="ViewContent", slider="", pixel=PIXEL)
 
 
+def bouw_sitemap():
+    """Sitemap met de datum van vandaag, zodat lastmod niet stil veroudert."""
+    vandaag = date.today().isoformat()
+    rijen = [("", "weekly", "1.0"), ("es/", "weekly", "1.0"), ("ca/", "weekly", "1.0"),
+             ("info/", "monthly", "0.6"), ("es/info/", "monthly", "0.6"),
+             ("ca/info/", "monthly", "0.6")]
+
+    def alts(staart):
+        return "\n".join(
+            f'    <xhtml:link rel="alternate" hreflang="{code}" '
+            f'href="{BASIS}/{pad}{staart}"/>'
+            for code, pad in (("en", ""), ("es", "es/"), ("ca", "ca/"), ("x-default", "")))
+
+    blokken = []
+    for pad, freq, prio in rijen:
+        staart = "info/" if pad.endswith("info/") else ""
+        blokken.append(
+            f"  <url>\n    <loc>{BASIS}/{pad}</loc>\n"
+            f"    <lastmod>{vandaag}</lastmod>\n"
+            f"    <changefreq>{freq}</changefreq>\n"
+            f"    <priority>{prio}</priority>\n"
+            f"{alts(staart)}\n  </url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+            '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "\n".join(blokken) + "\n</urlset>\n")
+
+
 def schrijf(pad_delen, html):
     pad = os.path.join(HIER, *pad_delen)
     os.makedirs(os.path.dirname(pad), exist_ok=True)
@@ -1313,3 +1368,5 @@ if __name__ == "__main__":
     for taal in ("en", "es", "ca"):
         m = T[taal]["map"]
         schrijf(([m] if m else []) + ["info", "index.html"], bouw_info(taal))
+    print("sitemap:")
+    schrijf(["sitemap.xml"], bouw_sitemap())
